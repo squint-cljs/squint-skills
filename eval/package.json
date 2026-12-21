@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "dependencies": {
+    "squint-cljs": "0.16.220"
+  }
+}

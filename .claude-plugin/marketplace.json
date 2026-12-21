@@ -1,0 +1,12 @@
+{
+  "name": "squint",
+  "description": "Skills for squint",
+  "owner": {"name": "Michiel Borkent", "url": "https://github.com/borkdude"},
+  "plugins": [
+    {
+      "name": "squint",
+      "source": "./plugins/squint",
+      "description": "Semantics and idioms of squint, the ClojureScript dialect on JS data structures"
+    }
+  ]
+}

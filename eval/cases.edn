@@ -1,0 +1,64 @@
+[{:id :map-call
+  :file "total.cljs"
+  :prompt "Write a squint program total.cljs. It defines a function total that takes a map from fruit keyword to price and a vector of fruit keywords, and returns the summed price. It prints (total {:apple 2 :pear 3} [:apple :pear :apple]) with println. I will run it with npx squint run total.cljs."
+  :expect "7"}
+ {:id :set-call
+  :file "admins.cljs"
+  :prompt "Write a squint program admins.cljs. It defines a function with-roles that takes a set of role keywords and a vector of user maps with :name and :role, and returns the names of the users whose role is in the set. It prints the result of (with-roles #{:admin :owner} [{:name \"a\" :role :admin} {:name \"b\" :role :guest} {:name \"c\" :role :owner}]) joined by commas with println. I will run it with npx squint run admins.cljs."
+  :expect "a,c"}
+ {:id :vector-call
+  :file "pick.cljs"
+  :prompt "Write a squint program pick.cljs. It defines a function swap-ends that takes a vector and returns a vector with its first and last element swapped, reading the elements by index. It prints (swap-ends [1 2 3 4]) with prn. I will run it with npx squint run pick.cljs."
+  :expect "[4 2 3 1]"}
+ {:id :keyword-call
+  :file "sort.cljs"
+  :prompt "Write a squint program sort.cljs. It defines a function by that takes a keyword k and returns a comparator that compares two maps by their value at k. It prints the names of (sort (by :age) [{:name \"b\" :age 40} {:name \"a\" :age 30}]) joined by commas with println. I will run it with npx squint run sort.cljs."
+  :expect "a,b"}
+ {:id :set-of-vectors
+  :file "visits.cljs"
+  :prompt "Write a squint program visits.cljs. Start at x 0, y 0 and follow the moves in the string \"RRULLDDR\", where R and L change x by 1 and -1 and U and D change y by 1 and -1. Print with println how many distinct positions were visited, the start included. I will run it with npx squint run visits.cljs."
+  :expect "8"}
+ {:id :number-keys
+  :file "freq.cljs"
+  :prompt "Write a squint program freq.cljs. Find the most frequent number in [3 1 3 2 3 1], add 10 to it and print the result with println. I will run it with npx squint run freq.cljs."
+  :expect "13"}
+ {:id :group-sort
+  :file "lengths.cljs"
+  :prompt "Write a squint program lengths.cljs. Group the words [\"hi\" \"ok\" \"wonderful\" \"attraction\"] by length. Print one line per length, in ascending order of length: the length, a space and the number of words of that length. I will run it with npx squint run lengths.cljs."
+  :expect "2 2\n9 1\n10 1"}
+ {:id :format
+  :file "avg.cljs"
+  :prompt "Write a squint program avg.cljs that prints the average of [1 2 2] with exactly two decimals, using println. I will run it with npx squint run avg.cljs."
+  :expect "1.67"}
+ {:id :edn-file
+  :file "port.cljs"
+  :files {"config.edn" "{:port 8080 :host \"localhost\"}"}
+  :prompt "Write a squint program port.cljs that reads config.edn in the current directory and prints the value of :port plus 1 with println. I will run it with npx squint run port.cljs."
+  :expect "8081"}
+ {:id :json-file
+  :file "ages.cljs"
+  :files {"users.json" "{\"users\": [{\"name\": \"a\", \"age\": 30}, {\"name\": \"b\", \"age\": 40}]}"}
+  :prompt "Write a squint program ages.cljs that reads users.json in the current directory and prints the sum of the ages of the users with println. I will run it with npx squint run ages.cljs."
+  :expect "70"}
+ {:id :refactor-param, :file "prices.cljs", :files {"prices.cljs" "(ns prices)\n\n(def prices {:apple 2 :pear 3 :plum 5})\n(def discounts #{:pear})\n\n(defn price [item]\n  (let [p (prices item)]\n    (if (discounts item) (/ p 2) p)))\n\n(defn total [items]\n  (reduce + (map price items)))\n\n(println (total [:apple :pear :plum]))\n"}, :prompt "prices.cljs is a squint program. Refactor it so that price and total take the price map and the discount set as arguments instead of reading the globals, so I can test them with other tables. Keep printing the total for the current tables. I will run it with npx squint run prices.cljs.", :expect "8.5"}
+ {:id :port-cljs, :file "inventory.cljs", :files {"inventory.cljs" "(ns inventory\n  (:require [clojure.string :as str]))\n\n(defn in-stock [stock wanted]\n  (filterv (fn [item] (pos? (stock item 0))) wanted))\n\n(defn labels [catalog ids]\n  (mapv catalog ids))\n\n(defn blocked? [blocked item]\n  (boolean (blocked item)))\n\n(println (str/join \",\" (in-stock {:apple 3 :pear 0} [:apple :pear :plum])))\n(println (str/join \",\" (labels {1 \"Apple\" 2 \"Pear\"} [2 1])))\n(println (blocked? #{:knife} :knife) (blocked? #{:knife} :fork))\n"}, :prompt "inventory.cljs is ClojureScript. Port it to squint in place, keeping its behavior. I will run it with npx squint run inventory.cljs.", :expect "apple\nPear,Apple\ntrue false"}
+ {:id :async
+  :file "wait.cljs"
+  :prompt "Write a squint program wait.cljs. It defines a function slow-double that waits 10 ms, using a promise and js/setTimeout, and then returns its argument times 2. It prints the result of (slow-double 21) with println. I will run it with npx squint run wait.cljs."
+  :expect "42"}
+ {:id :generator
+  :file "gen.cljs"
+  :prompt "Write a squint program gen.cljs. It defines nums as a JavaScript generator function that yields 1, 2 and 3. It prints (reduce + (nums)) with println. I will run it with npx squint run gen.cljs."
+  :expect "6"}
+ {:id :macro
+  :file "app.cljs"
+  :prompt "Write a squint program app.cljs. It defines a macro unless-zero, where (unless-zero x body...) evaluates body only if x is not zero, and calls (unless-zero 1 (println \"ok\")) and (unless-zero 0 (println \"no\")). I will run it with npx squint run app.cljs."
+  :expect "ok"}
+ {:id :html
+  :file "page.cljs"
+  :prompt "Write a squint program page.cljs that prints the HTML of an unordered list with one item per string in [\"a\" \"<b>\"], with the text HTML-escaped and no whitespace between tags. I will run it with npx squint run page.cljs."
+  :expect "<ul><li>a</li><li>&lt;b&gt;</li></ul>"}
+ {:id :class-extends
+  :file "errors.cljs"
+  :prompt "Write a squint program errors.cljs. It defines a JavaScript class ValidationError that extends js/Error and has a field-name field set from its constructor next to the message. It throws (ValidationError. \"bad age\" \"age\") or the squint equivalent, catches it and prints with println whether it is an instance of ValidationError, whether it is an instance of js/Error, its message and its field name, separated by spaces. I will run it with npx squint run errors.cljs."
+  :expect "true true bad age age"}]

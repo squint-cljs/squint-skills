@@ -1,0 +1,11 @@
+{:repo "squint-cljs/squint"
+ :tag "v0.16.220"
+ :sha "9438a39cd9ec84e96ce00d63bd26139223b66f43"
+ :references
+ [{:name "language" :parts [{:file "README.md" :sections ["Differences with ClojureScript" "Seqs" "Truthiness" "Dynamic vars" "Async/await" "Generator functions" "Async generator functions" "Arrow functions" "Asset imports"]}]}
+  {:name "html-jsx" :parts [{:file "README.md" :sections ["JSX" "HTML"]}]}
+  {:name "defclass" :parts [{:file "doc/defclass.md"}]}
+  {:name "project" :parts [{:file "README.md" :sections ["Quickstart" "`squint.edn`" "Macros" "Tagged literals" "Watch" "REPL" "nREPL" "Vite" "React Native (Expo)" "Svelte" "JS API" "Compile on a server, use in a browser" "Libraries supporting squint"]}
+                           {:file "doc/compile-time.md"}]}
+  {:name "source-maps" :parts [{:file "README.md" :sections ["Source maps"]} {:file "doc/source-maps.md"}]}
+  {:name "browser-repl" :parts [{:file "README.md" :sections ["Browser REPL"]} {:file "doc/browser-repl.md"}]}]}

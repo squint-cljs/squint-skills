@@ -1,0 +1,7 @@
+{
+  "name": "squint",
+  "description": "Semantics and idioms of squint, the ClojureScript dialect on JS data structures",
+  "author": {"name": "Michiel Borkent", "url": "https://github.com/borkdude"},
+  "homepage": "https://github.com/squint-cljs/squint-skills",
+  "license": "MIT"
+}

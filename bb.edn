@@ -1,0 +1,9 @@
+{:paths ["eval"]
+ :tasks
+ {eval {:doc "Test the skill: run the cases in eval/ through claude, with or without the skill, and run the written code with squint. Needs a claude CLI that is logged in and npm install in eval/."
+        :task (apply run/-main *command-line-args*)
+        :requires ([run])}
+  sync-docs {:doc "Write the references of the skill from the squint commit pinned in docs.edn. Pass --bump to pin the latest squint release first."
+             :extra-paths ["script"]
+             :task (apply sync-docs/-main *command-line-args*)
+             :requires ([sync-docs])}}}

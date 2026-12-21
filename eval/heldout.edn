@@ -1,0 +1,20 @@
+[{:id :alias-lookup
+  :file "alias.cljs"
+  :prompt "Write a squint program alias.cljs. It defines a function canonical that takes a map from alias string to language name and a string, and returns the name for the alias, or the string itself if it is not an alias. It prints the results for \"js\" and \"clj\" with the map {\"js\" \"javascript\"}, separated by a space, with println. I will run it with npx squint run alias.cljs."
+  :expect "javascript clj"}
+ {:id :distinct-maps
+  :file "points.cljs"
+  :prompt "Write a squint program points.cljs that prints with println how many distinct points are in [{:x 1 :y 2} {:x 1 :y 2} {:x 2 :y 2}]. I will run it with npx squint run points.cljs."
+  :expect "2"}
+ {:id :first-revisit
+  :file "revisit.cljs"
+  :prompt "Write a squint program revisit.cljs. Start at x 0, y 0 and follow the moves in the string \"RRULDL\", where R and L change x by 1 and -1 and U and D change y by 1 and -1. Print the first position that is visited a second time as x and y separated by a space, with println. I will run it with npx squint run revisit.cljs."
+  :expect "1 0"}
+ {:id :repeated-sum
+  :file "repeated.cljs"
+  :prompt "Write a squint program repeated.cljs that prints with println the sum of the distinct numbers that occur more than once in [5 7 5 9 7 7]. I will run it with npx squint run repeated.cljs."
+  :expect "12"}
+ {:id :file-roundtrip
+  :file "roundtrip.cljs"
+  :prompt "Write a squint program roundtrip.cljs that writes the text hello to hello.txt in the current directory, reads the file back and prints its content with println. I will run it with npx squint run roundtrip.cljs."
+  :expect "hello"}]

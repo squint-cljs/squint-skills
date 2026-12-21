@@ -1,0 +1,5 @@
+eval/runs/
+eval/node_modules/
+eval/package-lock.json
+.clj-kondo/.cache/
+.cpcache/
