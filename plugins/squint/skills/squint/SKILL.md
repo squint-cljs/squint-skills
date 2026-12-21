@@ -61,23 +61,6 @@ The functions `map`, `filter`, `remove`, `concat` and `for` return lazy iterable
 
 To parse EDN, require `[clojure.edn :as edn]` and call `edn/read-string`. Calling `read-string` throws `ReferenceError`.
 
-## Macros
-
-A `defmacro` cannot be called from the file that defines it. Put macros in a `.cljc` or `.cljs` file under a directory listed in `:paths` of `squint.edn`, and load them with `:require-macros`:
-
-```clojure
-;; squint.edn
-{:paths ["src"]}
-
-;; src/macros.cljc
-(ns macros)
-(defmacro unless-zero [x & body] `(when-not (zero? ~x) ~@body))
-
-;; app.cljs
-(ns app (:require-macros [macros :refer [unless-zero]]))
-(unless-zero 1 (println "ok"))
-```
-
 ## HTML
 
 Inside `#html`, a Clojure expression leaves the HTML context. Mark hiccup returned from it with `#html` again:
