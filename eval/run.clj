@@ -59,23 +59,26 @@
   (let [f (fs/file dir f)]
     (if (fs/exists? f) (slurp (str f)) "")))
 
-(defn squint-run!
-  "Compiles and runs file in dir with the squint in eval/node_modules. Returns the process result."
-  [dir file]
+(defn run-steps!
+  "Runs the commands of steps in dir, with {eval} replaced by the eval directory and eval/node_modules linked into dir unless node-modules? is false. Stops at the first command that fails. Returns the result of the last command run."
+  [dir steps node-modules?]
   (let [link (fs/path dir "node_modules")]
-    (when-not (fs/exists? link) (fs/create-sym-link link node-modules))
+    (when (and node-modules? (not (fs/exists? link))) (fs/create-sym-link link node-modules))
     (try
-      (p/shell {:dir (str dir) :out :string :err :string :continue true :in "" :timeout 30000}
-               "node_modules/.bin/squint" "run" file)
+      (reduce (fn [_ cmd]
+                (let [cmd (map #(str/replace % "{eval}" (str here)) cmd)
+                      res (apply p/shell {:dir (str dir) :out :string :err :string :continue true :in "" :timeout 300000} cmd)]
+                  (if (zero? (:exit res)) res (reduced res))))
+              nil steps)
       (finally (fs/delete-if-exists link)))))
 
 (defn grade
-  "Grades the code of a case by its output under squint, then by the :fail regexes."
-  [{:keys [file expect fail]} dir]
+  "Grades the code of a case by its output, then by the :fail regexes. The output is that of the last of :steps, or of squint run on :file."
+  [{:keys [file expect fail steps node-modules]} dir]
   (let [code (read-file dir file)]
     (if (str/blank? code)
       {:grade :missing}
-      (let [res (squint-run! dir file)
+      (let [res (run-steps! dir (or steps [["node_modules/.bin/squint" "run" file]]) (not (false? node-modules)))
             out (str/trim (:out res))]
         (spit (str (fs/file dir "run.txt"))
               (str "exit " (:exit res) "\n--- out\n" (:out res) "\n--- err\n" (:err res)))

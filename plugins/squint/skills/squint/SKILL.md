@@ -73,6 +73,22 @@ Inside `#html`, a Clojure expression leaves the HTML context. Mark hiccup return
 
 A `defclass` field named `-x` is the JS property `_x`, so `(.-x obj)` returns nil. To read a field from outside the class, name it without `-`: `(field field-name)`, then `(.-field-name obj)`.
 
+## JVM
+
+To compile squint from Clojure on the JVM, add `io.github.squint-cljs/squint {:mvn/version "0.16.220"}` to deps.edn. It is on Clojars.
+
+To run compiled squint in a server-rendered page, load the core library once per page and expose it as a global. Serve the core library from the classpath, `(slurp (io/resource "squint/core.js"))`. Compile each snippet with `squint.compiler/compile*`, `:elide-imports true` and a `:core-alias` that names the global, and put its `:body` in a script tag:
+
+```clojure
+(defn ->js [form]
+  (:body (squint/compile* (pr-str form) {:elide-imports true :core-alias "squint_core"})))
+
+(str "<script type=\"module\">import * as squint_core from '/squint-core.js'; window.squint_core = squint_core;</script>"
+     "<script type=\"module\">" (->js '(prn (map inc [1 2 3]))) "</script>")
+```
+
+For a web framework that compiles squint on the JVM into its pages, see [hyper](https://github.com/dynamic-alpha/hyper).
+
 ## Checking
 
 Run a file with `npx squint run file.cljs`. Compile it with `npx squint compile file.cljs` and read the `.mjs` file to see what a form compiles to.

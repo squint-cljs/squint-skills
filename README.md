@@ -25,7 +25,7 @@ claude plugin update squint@squint
 
 ## Testing the skill
 
-Use `bb eval` to test a change to the skill before you publish it. It runs each case in `eval/cases.edn` through `claude -p` in an empty directory, then compiles and runs the file the agent wrote with squint and compares its output to the expected output. It needs a `claude` CLI that is logged in and the squint version pinned in `eval/package.json`:
+Use `bb eval` to test a change to the skill before you publish it. It runs each case in `eval/cases.edn` through `claude -p` in an empty directory, then compiles and runs the file the agent wrote with squint and compares its output to the expected output. It needs a `claude` CLI that is logged in, the Clojure CLI for the JVM cases and the squint version pinned in `eval/package.json`:
 
 ```shell
 cd eval && npm install
@@ -49,6 +49,10 @@ By default the agent cannot run code, so a run measures what it knows. Pass `--e
 Each run writes the code, the answer and the squint output to `eval/runs/<label>`. A run is graded `pass`, `wrong` for other output, `error` for a compile or runtime error, `fail` for code that matches a `:fail` regex of the case, or `missing`. The summary also counts the runs that loaded the skill, read a file in `references/` and used the web.
 
 Set `:files` on a case, a map from path to content, to write files to the directory before the run.
+
+Set `:steps` on a case, a vector of commands, to run them instead of `squint run`. The output of the last command is graded. In a command, `{eval}` is the `eval` directory. Run `node {eval}/page.mjs www/index.html` to run the scripts of a page in document order.
+
+Set `:node-modules false` on a case to run its commands without the squint npm package.
 
 ## Syncing squint docs
 

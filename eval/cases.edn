@@ -61,4 +61,5 @@
  {:id :class-extends
   :file "errors.cljs"
   :prompt "Write a squint program errors.cljs. It defines a JavaScript class ValidationError that extends js/Error and has a field-name field set from its constructor next to the message. It throws (ValidationError. \"bad age\" \"age\") or the squint equivalent, catches it and prints with println whether it is an instance of ValidationError, whether it is an instance of js/Error, its message and its field name, separated by spaces. I will run it with npx squint run errors.cljs."
-  :expect "true true bad age age"}]
+  :expect "true true bad age age"}
+ {:id :jvm-page, :file "src/app.clj", :steps [["clojure" "-M" "-m" "app"] ["node" "{eval}/page.mjs" "www/index.html"]], :node-modules false, :prompt "Write a Clojure JVM project in the current directory: a deps.edn and src/app.clj with a -main function that writes a static site to www/. www/index.html runs the squint code (prn (map inc [1 2 3])), compiled to JavaScript on the JVM with the squint compiler as a library, in a script tag in the page. The page will get many such snippets, so it loads the squint core library once, from a file in www/ that -main writes, without npm packages or a CDN. I will run clojure -M -m app and serve www/ as the web root.", :expect "(2, 3, 4)"}]
