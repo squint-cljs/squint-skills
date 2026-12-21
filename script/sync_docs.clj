@@ -102,5 +102,7 @@
     (doseq [r (:references docs)]
       (spit (fs/file references-dir (str (:name r) ".md")) (reference repo sha r))
       (println "Wrote" (str "references/" (:name r) ".md")))
-    (spit skill-file (pin-version (slurp skill-file) #"(based on squint )\d+(?:\.\d+)+" version "SKILL.md"))
+    (spit skill-file (-> (slurp skill-file)
+                         (pin-version #"(based on squint )\d+(?:\.\d+)+" version "SKILL.md")
+                         (pin-version #"(io\.github\.squint-cljs/squint \{:mvn/version \")\d+(?:\.\d+)+" version "SKILL.md")))
     (spit package-file (pin-version (slurp package-file) #"(\"squint-cljs\": \")\d+(?:\.\d+)+" version "eval/package.json"))))
